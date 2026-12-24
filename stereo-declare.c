@@ -434,8 +434,9 @@ struct depth_follower {
 /* The outputs' modes, for stereo_depth_wayland_output_width(), come from a connection of the library's own to the
  * compositor the program is connected to. The compositor names every wl_output resource a client holds in
  * wl_surface.enter and leave, so an output bound on the program's own connection reaches the program's surface
- * listener as an object it never made: mpv 0.41 dereferences it and dies at its first frame (row 835, with 1.11.0
- * to 1.12.1, which bound them there). Nothing is bound on the program's connection for the outputs. */
+ * listener as an object it never made: mpv 0.41 dereferences it and dies at its first frame (with 1.11.0 to 1.12.1,
+ * which bound them
+ * there). Nothing is bound on the program's connection for the outputs. */
 struct output_watch {
     struct wl_display *display;
     struct wl_registry *registry;
@@ -469,8 +470,9 @@ static _Thread_local struct {
 
 /* A program that destroys a surface without withdrawing it leaves its entry here, and its next surface can be made
  * at the same address. Its protocol id tells the two apart in the common case: libwayland frees an id only when the
- * compositor's delete_id arrives and gives a new object the id freed last, which is rarely the surface's own (row 835:
- * the reused address came with a new id in every measured run). A program still withdraws before destroying
+ * compositor's delete_id arrives and gives a new object the id freed last, which is rarely the surface's own (the reused
+ * address came with a new id in every measured
+ * run). A program still withdraws before destroying
  * (API.md); an entry with the same address and the same id is taken for the same surface. */
 static uint32_t surface_id(struct wl_surface *surface)
 {
@@ -931,7 +933,7 @@ void stereo_declare_wayland_finish(void)
         wp_content_type_manager_v1_destroy(state.content_manager);
     }
     /* The outputs live on the library's own connection; nothing of them is attached to the caller's queue, which the
-     * caller may destroy after this call (ORDER 767). */
+     * caller may destroy after this call. */
     watch_close(&state.watch);
     if (state.registry) {
         wl_registry_destroy(state.registry);

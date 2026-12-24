@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* What a program meets of the library on its own Wayland connection (row 835), against a compositor in another
+/* What a program meets of the library on its own Wayland connection, against a compositor in another
  * process that listens on a named socket as a real one does. Like KWin, it names in wl_surface.enter every wl_output
  * resource the client holds for the output the surface is on, and it refuses set_content on a declaration whose
  * surface is gone ("wl_surface was destroyed before a set_content request").

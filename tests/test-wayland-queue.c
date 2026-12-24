@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* ORDER 767: a caller that set the library up on a queue of its own destroys that queue after
+/* A caller that set the library up on a queue of its own destroys that queue after
  * stereo_declare_wayland_finish(), and the compositor may send an output event at any later time.
  * Nothing of the library may stay attached to the destroyed queue: libwayland warns at the
  * destruction ("destroyed while proxies still attached") and aborts the program at the next event
@@ -55,8 +55,8 @@ static int scenario(void)
         return NO_INIT;
     }
     shim_pump_queue(queue);
-    /* From 1.12.2 the library binds no output on the caller's connection (row 835: the compositor names every output a
-     * client holds in wl_surface.enter, and a program's listener met one it never bound). It learns the outputs on a
+    /* From 1.12.2 the library binds no output on the caller's connection (the compositor names every output a client holds in wl_surface.enter, and a program's listener met one it never
+     * bound). It learns the outputs on a
      * connection of its own to the compositor's address; this caller is connected through a socket pair, which has
      * none, so the answer is an error and the width is left alone. */
     double width = 0;
