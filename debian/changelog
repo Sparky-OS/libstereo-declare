@@ -1,6 +1,6 @@
 stereo-declare (1.12.2-1) unstable; urgency=medium
 
-  * Bind no wl_output on the program's connection (row 835). The compositor
+  * Bind no wl_output on the program's connection. The compositor
     names every output a client holds in wl_surface.enter, and mpv 0.41 died
     of an output it never bound at its first frame. The outputs' widths come
     from a connection of the library's own to the same compositor; the
@@ -14,7 +14,7 @@ stereo-declare (1.12.2-1) unstable; urgency=medium
 
 stereo-declare (1.12.1-1) unstable; urgency=medium
 
-  * Carry the wl_output teardown fix from 1.11.1 commit bc7d18f (ORDER 767).
+  * Carry the wl_output teardown fix from 1.11.1 commit bc7d18f.
     Destroy the library's bound outputs before its caller destroys the queue.
     Preserve protocol 6 and the per-surface output-width conversion.
 
@@ -30,8 +30,8 @@ stereo-declare (1.12.0-1) unstable; urgency=medium
 
 stereo-declare (1.11.0-1) unstable; urgency=medium
 
-  * The person's depth limits in the pixels of a program's buffer, in one place (ORDER 750; Daniel, 2026-11-19: "one
-    separation setting, centralized, tailored TO THE SCREEN not to the element size"): stereo_depth_limits_for_buffer,
+  * The person's depth limits in the pixels of a program's buffer, in one
+    place: stereo_depth_limits_for_buffer,
     stereo_depth_x11_output_width, stereo_depth_x11_get_buffer_limits, stereo_depth_wayland_output_width and
     stereo_depth_wayland_get_buffer_limits. Build-Depends libxrandr-dev.
 
