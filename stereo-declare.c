@@ -435,8 +435,7 @@ struct depth_follower {
  * compositor the program is connected to. The compositor names every wl_output resource a client holds in
  * wl_surface.enter and leave, so an output bound on the program's own connection reaches the program's surface
  * listener as an object it never made: mpv 0.41 dereferences it and dies at its first frame (with 1.11.0 to 1.12.1,
- * which bound them
- * there). Nothing is bound on the program's connection for the outputs. */
+ * which bound them there). Nothing is bound on the program's connection for the outputs. */
 struct output_watch {
     struct wl_display *display;
     struct wl_registry *registry;
@@ -471,9 +470,8 @@ static _Thread_local struct {
 /* A program that destroys a surface without withdrawing it leaves its entry here, and its next surface can be made
  * at the same address. Its protocol id tells the two apart in the common case: libwayland frees an id only when the
  * compositor's delete_id arrives and gives a new object the id freed last, which is rarely the surface's own (the reused
- * address came with a new id in every measured
- * run). A program still withdraws before destroying
- * (API.md); an entry with the same address and the same id is taken for the same surface. */
+ * address came with a new id in every measured run). A program still withdraws before destroying (API.md); an entry with
+ * the same address and the same id is taken for the same surface. */
 static uint32_t surface_id(struct wl_surface *surface)
 {
     return wl_proxy_get_id((struct wl_proxy *)surface);

@@ -30,8 +30,7 @@ stereo-declare (1.12.0-1) unstable; urgency=medium
 
 stereo-declare (1.11.0-1) unstable; urgency=medium
 
-  * The person's depth limits in the pixels of a program's buffer, in one
-    place: stereo_depth_limits_for_buffer,
+  * The person's depth limits in the pixels of a program's buffer, in one place: stereo_depth_limits_for_buffer,
     stereo_depth_x11_output_width, stereo_depth_x11_get_buffer_limits, stereo_depth_wayland_output_width and
     stereo_depth_wayland_get_buffer_limits. Build-Depends libxrandr-dev.
 

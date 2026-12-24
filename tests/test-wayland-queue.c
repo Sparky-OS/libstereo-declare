@@ -56,9 +56,8 @@ static int scenario(void)
     }
     shim_pump_queue(queue);
     /* From 1.12.2 the library binds no output on the caller's connection (the compositor names every output a client holds in wl_surface.enter, and a program's listener met one it never
-     * bound). It learns the outputs on a
-     * connection of its own to the compositor's address; this caller is connected through a socket pair, which has
-     * none, so the answer is an error and the width is left alone. */
+     * bound). It learns the outputs on a connection of its own to the compositor's address; this caller is connected through
+     * a socket pair, which has none, so the answer is an error and the width is left alone. */
     double width = 0;
     const int answer = stereo_depth_wayland_output_width(&width);
     if (shim_output_binds() != 0 || answer != -ENOTCONN || width != 0) {
