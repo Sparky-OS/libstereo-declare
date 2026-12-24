@@ -77,7 +77,7 @@ target_link_libraries(test-wayland-queue PRIVATE stereo-declare wayland-shim Pkg
 add_test(NAME wayland-queue-lifetime COMMAND test-wayland-queue)
 set_tests_properties(wayland-queue-lifetime PROPERTIES TIMEOUT 15)
 
-# Row 835: what a program meets of the library on its own connection, against a compositor in another process.
+# What a program meets of the library on its own connection, against a compositor in another process.
 add_executable(test-wayland-program test-wayland-program.c stereo-code.c stereo-server.h)
 target_include_directories(test-wayland-program PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 target_link_libraries(test-wayland-program PRIVATE stereo-declare PkgConfig::Wayland PkgConfig::WaylandServer)
